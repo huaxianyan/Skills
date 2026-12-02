@@ -64,13 +64,13 @@ class ReleaseNotesTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.check_text(text, True)
 
-    def test_cli_custom_headings_and_directory(self):
+    def test_cli_custom_headings_and_body_file(self):
         script = str(Path(verifier.__file__).resolve())
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "v1.0.0.md"
+            path = Path(directory) / "body.md"
             path.write_text("Summary.\n\n## Features\n\n- Export.\n\n"
                             "## Bug Fixes\n\n- Crash.\n\n" + LINK, encoding="utf-8")
-            command = [sys.executable, script, "--tag", "v1.0.0", "--dir", directory]
+            command = [sys.executable, script, "--body", str(path)]
             result = subprocess.run(command, capture_output=True)
             self.assertEqual(result.returncode, 1)
             result = subprocess.run(command + ["--feature-heading", "## Features",

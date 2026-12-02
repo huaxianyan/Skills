@@ -1,6 +1,6 @@
 ---
 name: release-notes-standard
-description: GitHub Release 发布说明与页面的统一规范。新功能与问题修复分开描述，让读者一眼看出哪些是新东西、哪些是旧缺陷被修；安装包按项目名与版本号命名（区分架构时再加架构段），并带上构建信息表；正文只许书面语，句子要完整，不用口语词。写发布说明、建 Release、给发布流程加门禁、把历史 Release 追溯回现行标准、给安装包命名时使用。触发语句：「发布 release」「发新版」「写发布说明」「Release 描述改一下」「把之前的 release 也按标准重写」「Release 标题只留版本号」「release 页面全是一样的看不出是哪个版本」「新功能和修复混在一起」「用户看不出哪些是新的」「apk 命名」「release 里就一个 apk」「产物名字看不出是什么」。
+description: GitHub Release 发布说明与页面的统一规范。新功能与问题修复分开描述，让读者一眼看出哪些是新东西、哪些是旧缺陷被修；安装包按项目名与版本号命名（区分架构时再加架构段），并带上构建信息表；正文只许书面语，句子要完整，不用口语词。页面正文与仓库里的完整文档分开写：正文只在线、只要简述；实现细节、验收过程与举例写进 `docs/release-notes/v<版本>.md`，两者内容不必同步。写发布说明、建 Release、给发布流程加门禁、把历史 Release 追溯回现行标准、给安装包命名时使用。触发语句：「发布 release」「发新版」「写发布说明」「Release 描述改一下」「把之前的 release 也按标准重写」「Release 标题只留版本号」「release 页面全是一样的看不出是哪个版本」「新功能和修复混在一起」「用户看不出哪些是新的」「apk 命名」「release 里就一个 apk」「产物名字看不出是什么」。
 ---
 
 # 发布说明与 Release 页面规范
@@ -9,9 +9,20 @@ GitHub Release 页面是发布出去的门面。这里定一套跨项目通用�
 
 目标：一屏读完知道这版改了什么，新功能与问题修复各是哪几条。详细内容留在仓库文档里。Release 列表能直接看出是哪个版本，下载下来的包一看名字就知道是什么。
 
+## 两件东西，不要混
+
+- **页面正文**（GitHub Release 的 body）：只在线，简述这一版改了什么、要不要动作。一屏读完，不写实现细节。
+- **完整文档**（`docs/release-notes/v<版本>.md`）：写多详细都可以，实现细节、验收过程、举例都放这里。它**不会**同步到页面正文，两者内容不必一致，也不需要保持两份说法统一。
+
+正文末尾必须留一行指向完整文档，这是读者从页面往下深挖的唯一通路：
+
+```markdown
+完整实现与验收记录见 [v<版本>](https://github.com/<owner>/<repo>/blob/v<版本>/docs/release-notes/v<版本>.md)。
+```
+
 ## 格式门禁
 
-脚本按下面的规则判。任何一条不过，CI 就该失败。
+脚本判的是**页面正文**（线上那一份），不是仓库里的完整文档。完整文档写多长、分几节都不受这里限制。任何一条不过，CI 就该失败。
 
 | 规则 | 判据 |
 | --- | --- |
@@ -60,9 +71,9 @@ GitHub Release 页面是发布出去的门面。这里定一套跨项目通用�
 - **一类一条**。同一类修复合并成一条，不按提交逐条列。
 - **实现细节移出正文**：函数名、字段、内部模块、超时数字、目录拼接方式这类，正文只写现象与现在的行为。
 - **用户无感的不写**：内部重构、依赖升级版本号（除非影响兼容或行为）、构建脚本调整。它们不构成用户的决定，属于仓库记录。
-- **删掉的细节要有落点**。移出正文的内容写进 `docs/` 的详细文档（进度记录、工程说明或专项文档），随同一版本提交，由末尾那行链接指过去。只删不写等于把信息丢了。
+- **删掉的细节要有落点**。移出正文的内容写进该版本的完整文档 `docs/release-notes/v<版本>.md`，随同一版本提交，由末尾那行链接指过去。只删不写等于把信息丢了。
 
-| 正文写 | 移到仓库文档 |
+| 正文写 | 写进完整文档 |
 | --- | --- |
 | 现象、影响范围、现在的行为 | 排查过程、根因分析 |
 | 要不要动作、已知边界 | 实现方式、涉及的文件与函数 |
@@ -89,7 +100,7 @@ GitHub Release 页面是发布出去的门面。这里定一套跨项目通用�
 
 <可选说明段：设计取舍、已知边界、升级注意事项>
 
-完整实现与验收记录见 [标题](https://github.com/<owner>/<repo>/blob/v<版本>/<文档>)。
+完整实现与验收记录见 [v<版本>](https://github.com/<owner>/<repo>/blob/v<版本>/docs/release-notes/v<版本>.md)。
 
 <许可证尾句>
 ```
@@ -128,7 +139,7 @@ GitHub Release 页面是发布出去的门面。这里定一套跨项目通用�
 - **链接的锚点要在那个标签下真实存在。** 核对方式：
   `git show <tag>:docs/architecture.md | grep -E '^#{1,3} '`。不要拿现在的文档结构去写历史版本的链接。
 - **升级注意事项**（能否覆盖安装、要不要同步升级配套组件）放在最后一个更新节之后的说明段里。
-- 说明文件只是 Release 正文的前半段，工作流会在后面追加 `## 构建信息`，所以自己不要写这一节。- **过渡期**：历史 Release 里的 `## 主要更新` 不强制回溯。存量版本可以保持原样，新版本按本节写法。
+- **过渡期**：历史 Release 里的 `## 主要更新` 不强制回溯。存量版本可以保持原样，新版本按本节写法。
 
 ## 产物命名
 
@@ -187,10 +198,9 @@ gh release view "$TAG" --json assets -q '.assets[].name'
 - **标题就是标签本身**（`v0.2.0`），不加产品名前缀。
   加了前缀以后，左侧 Release 列表会变成一列被截断的同一个名字，看不出是哪个版本，
   反而失去了列表的作用。
-- **正文 = 仓库里的发布说明文件 + 工作流追加的 `## 构建信息` 表**。
-  构建信息表不能只放 SHA-256，要能回答「这个包是什么、能不能装、装了会替换什么」。
+- **正文手写在页面上，构建信息表附在正文末尾**。构建信息表不能只放 SHA-256，要能回答「这个包是什么、能不能装、装了会替换什么」。
 
-工作流里的拼装方式（`cat` 加 `printf` 直出，不要用模板引擎）。构建信息表按项目实际能力取字段，至少要能让读者确认包的来源、版本、适用设备与签名身份：
+如果项目用工作流发布，可以把正文与构建信息表拼起来再 `gh release create`（`cat` 加 `printf` 直出，不要用模板引擎）。手写发布的项目跳过这一节。构建信息表按项目实际能力取字段，至少要能让读者确认包的来源、版本、适用设备与签名身份：
 
 ```bash
 notes_out="build/release/release-notes.md"
@@ -253,16 +263,17 @@ gh release edit vX.Y.Z --title "vX.Y.Z" --notes-file /path/to/body.md
 ## 门禁脚本
 
 ```bash
-python scripts/verify_release_notes.py docs/release-notes/v0.2.0.md
 python scripts/verify_release_notes.py --tag v0.2.0
-python scripts/verify_release_notes.py --tag v0.2.0 --dir docs/releases
+python scripts/verify_release_notes.py --body build/release/body.md
+python scripts/verify_release_notes.py --tag v0.2.0 --repo owner/repo
 ```
 
 参数：
 
-- `notes`：要检查的文件，可以给多个。都不给时用 `--tag` 和 `--dir` 拼路径。
-- `--tag`：版本标签，例如 `v0.2.0`。
-- `--dir`：发布说明目录，默认 `docs/release-notes`。
+- `notes`：正文文件，可以给多个。适合把正文也存成文件或走工作流拼装的项目。
+- `--tag`：从线上 Release 拉正文来查。只在线写正文的项目用这个。
+- `--repo`：配合 `--tag` 指定仓库，默认当前目录的仓库。
+- `--body`：离线核对一个本地正文文件，不发网络请求。
 - `--max-lines`：行数上限，默认 40。
 - `--feature-heading`：追加新功能节名，可重复。默认含 `## 新功能`、`## 新特性`、`## 新增功能`。
 - `--fix-heading`：追加问题修复节名，可重复。默认含 `## 问题修复`、`## 修复`、`## Bug 修复`、`## 缺陷修复`。
@@ -279,13 +290,27 @@ python scripts/verify_release_notes.py --tag v0.2.0 --dir docs/releases
 
 ## 接到 CI
 
-在打标签时才跑，放在发布步骤之前：
+正文取哪种写法，校验位置也不同：
+
+**正文走工作流拼装**：创建 Release 之前，直接查本地拼出来的正文文件。
 
 ```yaml
       - name: Verify release notes
         if: startsWith(github.ref, 'refs/tags/v')
-        run: python3 scripts/verify_release_notes.py --tag "$GITHUB_REF_NAME"
+        run: python3 scripts/verify_release_notes.py --body build/release/body.md
 ```
+
+**正文只在线手写**：创建 Release 之前页面上还没有东西可查，所以校验收在发布之后，查刚建出来的那份。
+
+```yaml
+      - name: Verify release body
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 scripts/verify_release_notes.py --tag "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+第二种跑失败时，Release 已经建好了，改正文用 `gh release edit`，不删标签重建。
 
 发布任务用 `if: startsWith(github.ref, 'refs/tags/v')` 控制，这样推分支只跑构建，推标签才发 Release。
 
@@ -343,7 +368,8 @@ curl -sS -L -o app-release.apk \
 接手一个新项目时，先确认这几项，写进项目的 `AGENTS.md`：
 
 - 版本号的唯一来源（例如 `gradle.properties`、`package.json`、`Cargo.toml`）。
-- 发布说明目录。默认 `docs/release-notes/v<版本>.md`。
+- 发布说明目录。默认 `docs/release-notes/v<版本>.md`，存的是完整内容，不进页面正文。
+- 页面正文写在哪：只在线手写、还是走工作流拼装后再 `gh release create`。这一条要写清，否则下一个人会去改完整文档然后期待页面跟着变。
 - **产物命名格式**：项目名、架构与版本号具体怎么拼，以及这个项目要不要架构段，写进项目约定文件。
 - **构建信息表要能填出哪些字段**：版本、架构、min / target SDK、包名、签名证书、源码提交。拿不到的字段要么补上取值来源，要么在项目约定文件里写明为何不需要。
 - 详细记录的链接形态。多数项目用 `/blob/v<标签>/<文档>`，用 CHANGELOG 的项目改成 `CHANGELOG.md#<版本>`。

@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""检查版本化的发布说明是否够短，并链接到详细记录。
+"""检查 GitHub Release 页面正文是否够短，并链接到该版本的完整文档。
 
-GitHub Release 的正文由 ``docs/release-notes/v<版本>.md`` 加上工作流追加的
-「## 构建信息」一节拼成。正文必须保持简短：一段概述、新功能与问题修复分节、
-以及指向详细记录的链接。使用方式、真机验收和构建范围的细节属于 ``docs/architecture.md``
-等长期文档，不写进发布说明。
+发布说明与完整文档是两件东西：
 
-新功能与问题修复必须分开描述，让读者一眼看出哪些是新东西、哪些是原有缺陷的修正。
-至少要有其中一节，只有概述而没有分类会被拒绝。
+- **页面正文**：只在线，简述这一版改了什么、要不要动作。一段概述、新功能与
+  问题修复分节、一条指向完整文档的链接。
+- **完整文档**：``docs/release-notes/v<版本>.md``，写多详细都可以，不受本脚本约束。
+
+所以本脚本默认用 ``--tag`` 从 GitHub 拉线上正文来查，而不是去查仓库里那份完整文档。
+需要离线校验时用 ``--body`` 指一个本地正文文件。
 
 用法：
-    python verify_release_notes.py docs/release-notes/v0.2.0.md
     python verify_release_notes.py --tag v0.2.0
-    python verify_release_notes.py --tag v0.2.0 --dir docs/releases --forbidden '## 迁移指南'
+    python verify_release_notes.py --body body.md
+    python verify_release_notes.py --tag v0.2.0 --repo owner/repo --forbidden '## 迁移指南'
 
-Python 3.7 以上，无第三方依赖。
+Python 3.7 以上，无第三方依赖（``--tag`` 需要已登录的 ``gh``）。
 """
+
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 import argparse
 import re
@@ -37,6 +45,22 @@ IDENTITY_HEADINGS = ("## 版本信息", "## 构建信息")
 DEFAULT_LINK_PATTERN = r"/blob/v[^/\s]+/"
 DEFAULT_NOTES_DIR = "docs/release-notes"
 DEFAULT_MAX_LINES = 40
+
+
+def fetch_body(tag, repo=None):
+    """从线上 Release 取正文。返回 (text, error)。"""
+    command = ["gh", "release", "view", tag, "--json", "body", "-q", ".body"]
+    if repo:
+        command += ["--repo", repo]
+    try:
+        completed = subprocess.run(command, capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        return None, "gh is not installed; install it or pass --body <file>"
+    if completed.returncode != 0:
+        detail = (completed.stderr or "").strip()
+        return None, "gh release view %s failed: %s" % (tag, detail)
+    return completed.stdout, None
 
 
 def without_fenced_code(lines):
@@ -82,32 +106,34 @@ def section_body(lines, headings):
     return None
 
 
-def check(path, feature_headings, fix_headings, forbidden, identity, link_re, max_lines):
+def check(path, feature_headings, fix_headings, forbidden, identity, link_re, max_lines,
+          label=None):
     errors = []
+    shown = label or str(path)
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
-        return ["%s: cannot read (%s)" % (path, exc)]
+        return ["%s: cannot read (%s)" % (shown, exc)]
 
     lines = text.splitlines()
     if not lines:
-        return ["%s: file is empty" % path]
+        return ["%s: file is empty" % shown]
 
     line_count = len(lines)
     lines = without_fenced_code(lines)
     if lines[0].startswith("# "):
         errors.append(
-            "%s: must not start with an H1 heading; drop the product/version title line" % path)
+            "%s: must not start with an H1 heading; drop the product/version title line" % shown)
     for heading in forbidden:
         if any(line.strip() == heading for line in lines):
             errors.append(
                 "%s: must not contain the section %r; details belong in docs/"
-                % (path, heading))
+                % (shown, heading))
     identity_hits = [line.strip() for line in lines if line.strip() in identity]
     if len(identity_hits) > 1:
         errors.append(
             "%s: keep only one version/build identity section, found %r"
-            % (path, identity_hits))
+            % (shown, identity_hits))
 
     # 新功能与问题修复分开描述，至少出现其中一节
     feature_body = section_body(lines, feature_headings)
@@ -116,7 +142,7 @@ def check(path, feature_headings, fix_headings, forbidden, identity, link_re, ma
         errors.append(
             "%s: missing both the feature section %r and the fix section %r; "
             "describe new features and bug fixes separately"
-            % (path, feature_headings[0], fix_headings[0]))
+            % (shown, feature_headings[0], fix_headings[0]))
     for headings in (feature_headings, fix_headings):
         # 检查每个出现的分类标题，避免只检查第一个而漏掉空节。
         for heading in headings:
@@ -124,14 +150,14 @@ def check(path, feature_headings, fix_headings, forbidden, identity, link_re, ma
             if body is not None and not any(
                     re.match(r"^[-*+]\s+\S", line) for line in body):
                 errors.append("%s: section %r must contain an update list item"
-                              % (path, heading))
+                              % (shown, heading))
 
     if not link_re.search(text):
         errors.append(
-            "%s: missing a link to the detailed record (expected a /blob/v<tag>/ URL)" % path)
+            "%s: missing a link to the detailed record (expected a /blob/v<tag>/ URL)" % shown)
     if line_count > max_lines:
         errors.append(
-            "%s: %d lines exceeds the %d-line brevity limit" % (path, line_count, max_lines))
+            "%s: %d lines exceeds the %d-line brevity limit" % (shown, line_count, max_lines))
     return errors
 
 
@@ -141,10 +167,10 @@ def main():
             stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="check versioned release notes",
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("notes", nargs="*", help="release note files")
-    parser.add_argument("--tag", help="release tag, for example v0.2.0")
-    parser.add_argument("--dir", default=DEFAULT_NOTES_DIR,
-                        help="release notes directory (default: %(default)s)")
+    parser.add_argument("notes", nargs="*", help="page body files to check")
+    parser.add_argument("--tag", help="release tag; its live body on GitHub is checked")
+    parser.add_argument("--repo", help="owner/repo for --tag (default: current repo)")
+    parser.add_argument("--body", help="read the page body from a local file instead of GitHub")
     parser.add_argument("--max-lines", type=int, default=DEFAULT_MAX_LINES,
                         help="line limit (default: %(default)s)")
     parser.add_argument("--feature-heading", action="append", default=[],
@@ -159,11 +185,24 @@ def main():
                         help="extra forbidden section heading, repeatable")
     args = parser.parse_args()
 
-    paths = [Path(item) for item in args.notes]
-    if not paths and args.tag:
-        paths = [Path(args.dir) / ("%s.md" % args.tag)]
-    if not paths:
-        print("give at least one release note file, or a tag with --tag", file=sys.stderr)
+    targets = []
+    temporary = []
+    for item in args.notes:
+        targets.append((item, Path(item)))
+    if args.body:
+        targets.append(("--body %s" % args.body, Path(args.body)))
+    if args.tag:
+        text, error = fetch_body(args.tag, args.repo)
+        if error:
+            print(error, file=sys.stderr)
+            return 2
+        handle, temp_path = tempfile.mkstemp(suffix=".md", prefix="release-body-")
+        with open(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        temporary.append(temp_path)
+        targets.append(("%s (live body)" % args.tag, Path(temp_path)))
+    if not targets:
+        print("give a page body file, --body <file>, or --tag <tag>", file=sys.stderr)
         return 2
 
     try:
@@ -187,19 +226,26 @@ def main():
             fix_headings.append(item)
 
     errors = []
-    for path in paths:
-        if not path.is_file():
-            errors.append("%s: file does not exist" % path)
-            continue
-        errors.extend(check(path, feature_headings, fix_headings, forbidden,
-                            IDENTITY_HEADINGS, link_re, args.max_lines))
+    try:
+        for label, path in targets:
+            if not path.is_file():
+                errors.append("%s: file does not exist" % label)
+                continue
+            errors.extend(check(path, feature_headings, fix_headings, forbidden,
+                                IDENTITY_HEADINGS, link_re, args.max_lines, label=label))
+    finally:
+        for item in temporary:
+            try:
+                Path(item).unlink()
+            except OSError:
+                pass
 
     if errors:
         print("release note format check failed:", file=sys.stderr)
         for error in errors:
             print("- %s" % error, file=sys.stderr)
         return 1
-    print("verified across %d file(s)" % len(paths))
+    print("verified across %d target(s)" % len(targets))
     return 0
 
 

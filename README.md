@@ -8,7 +8,7 @@
 
 ## 用法
 
-以 Pi 为例。Pi 可以直接装，仓库带了 `pi` 清单，七个技能会一起注册：
+以 Pi 为例。Pi 可以直接装，仓库带了 `pi` 清单，八个技能会一起注册：
 
 ```bash
 pi install git:github.com/huaxianyan/skills
@@ -23,7 +23,7 @@ pi install git:github.com/huaxianyan/skills
 
 ```bash
 git clone https://github.com/huaxianyan/skills.git
-cp -r skills/chinese-tech-writing skills/readme-standard skills/project-conventions skills/release-notes-standard skills/android-modern-standards skills/experience-curation skills/ui-copy ~/.pi/agent/skills/
+cp -r skills/chinese-tech-writing skills/readme-standard skills/project-conventions skills/release-notes-standard skills/android-modern-standards skills/experience-curation skills/ui-copy skills/troubleshooting ~/.pi/agent/skills/
 ```
 
 只装到某个项目，不影响其他项目：
@@ -106,6 +106,16 @@ README 撰写标准，管仓库门面的结构与边界。
 - **工具与环境的共用基线**：版本是否改变构建输出是共用与项目固定的分界线。共用 JDK、SDK、运行时、包缓存与模拟器，项目固定会改变产物的签名与构建工具。环境变量以用户级配置为准，记录路径前先实际解析一次。
 
 自带 `references/handoff-template.md`，里面是可复制的进度记录模板与完整实例。
+
+### troubleshooting
+
+排错纪律。管的是怎么定位，不是改哪一行。
+
+判据只有一条：这次改动能不能提前写出「如果假设成立，会看到什么输出」。写不出就是在猜。猜的代价不在那一次改动，在它留下的坏版本。
+
+在此之上定了**两次法则**：同一个症状修两次没解决就不再用改代码当诊断，改成加日志、最小复现、二分回退。第三次动手前必须查外部资料，查完要能拿出官方文档、版本条目或 issue 编号，凭记忆的说法不算。另定了几条保护已完成功能的要求：改前工作区干净、一次只改一个变量、失败就回退、先写能复现的失败用例。
+
+与 `project-conventions` 的分工：那边管任务预期、超时与何时停下来问，这边管排错过程本身。
 
 ### chinese-tech-writing
 

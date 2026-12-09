@@ -298,7 +298,14 @@ def main(argv=None):
         print("%s（%d 条）" % (title, len(items)))
         for hit in items:
             shown = hit.text if len(hit.text) <= 60 else hit.text[:60] + "…"
-            print("  %s:%d  [%s]  %d 字  %s" % (hit.path, hit.line, hit.kind, len(hit.text), shown))
+            marks = []
+            if group(hit) == "explain" and hit.text.count("。") >= 2:
+                marks.append("连用句号，合成一句")
+            suffix = "  ← " + "；".join(marks) if marks else ""
+            print(
+                "  %s:%d  [%s]  %d 字  %s%s"
+                % (hit.path, hit.line, hit.kind, len(hit.text), shown, suffix)
+            )
 
     if args.show_all:
         show("全部候选", hits)

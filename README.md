@@ -8,7 +8,7 @@
 
 ## 用法
 
-以 Pi 为例。Pi 可以直接装，仓库带了 `pi` 清单，九个技能会一起注册：
+以 Pi 为例。Pi 可以直接装，仓库带了 `pi` 清单，十个技能会一起注册：
 
 ```bash
 pi install git:github.com/huaxianyan/skills
@@ -23,7 +23,7 @@ pi install git:github.com/huaxianyan/skills
 
 ```bash
 git clone https://github.com/huaxianyan/skills.git
-cp -r skills/chinese-tech-writing skills/readme-standard skills/project-conventions skills/release-notes-standard skills/android-modern-standards skills/experience-curation skills/ui-copy skills/ui-visual-interaction skills/troubleshooting ~/.pi/agent/skills/
+cp -r skills/chinese-tech-writing skills/deai-prose skills/readme-standard skills/project-conventions skills/release-notes-standard skills/android-modern-standards skills/experience-curation skills/ui-copy skills/ui-visual-interaction skills/troubleshooting ~/.pi/agent/skills/
 ```
 
 只装到某个项目，不影响其他项目：
@@ -137,6 +137,14 @@ README 撰写标准，管仓库门面的结构与边界。
 - `check_typography.py` 排版硬规则门禁，退出码非零即失败，适合接 CI。
 
 适用于写或改 README、设计文档、代码注释、提交信息、发布说明，也适用于给整个仓库做一次中文排版体检。
+
+### deai-prose
+
+中文个人表达的去 AI 味写作规范。写随笔、评论、说明文、社交平台文字、给读者的回复时用，也可以拿它改稿。
+
+目标是让读者觉得屏幕对面坐着一个具体的人。删机械句式、空洞形容词、刻意金句、强行升华和写作过程的自述；保留事实、限定、观点、情绪与具体细节。附一份「我的默认口吻」、改法对照和写完自检。改别人的稿子时只删 AI 味，不改用自己的口吻。
+
+先保事实再删装饰，字数变少不算改进。与 `chinese-tech-writing`、`ui-copy`、`readme-standard`、`release-notes-standard` 的分工写在技能里。
 
 ### release-notes-standard
 

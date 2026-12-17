@@ -260,19 +260,7 @@ python scripts/verify_release_notes.py --body build/release/body.md
 python scripts/verify_release_notes.py --tag v0.2.0 --repo owner/repo
 ```
 
-参数：
-
-- `notes`：正文文件，可以给多个。适合把正文也存成文件或走工作流拼装的项目。
-- `--tag`：从线上 Release 拉正文来查。只在线写正文的项目用这个。
-- `--repo`：配合 `--tag` 指定仓库，默认当前目录的仓库。
-- `--body`：离线核对一个本地正文文件，不发网络请求。
-- `--max-lines`：行数上限，默认 40。
-- `--feature-heading`：追加新功能节名，可重复。默认含 `## 新功能`、`## 新特性`、`## 新增功能`。
-- `--fix-heading`：追加问题修复节名，可重复。默认含 `## 问题修复`、`## 修复`、`## Bug 修复`、`## 缺陷修复`。
-  英文项目用这两个参数追加自己的节名，例如 `--feature-heading '## Features' --fix-heading '## Bug Fixes'`。
-- `--link-pattern`：详细记录链接的正则，默认 `/blob/v[^/\s]+/`。
-  用 CHANGELOG 风格的项目改成 `CHANGELOG\.md#\d`。
-- `--forbidden`：追加禁止出现的节，可以重复给。
+常用参数：`--tag` 从线上 Release 拉正文，`--repo` 配合 `--tag` 指定仓库；`--body` 离线核对本地正文文件，`notes` 可给多个正文文件。其余参数（`--max-lines`、`--feature-heading`、`--fix-heading`、`--link-pattern`、`--forbidden`）与默认节名见 `--help`；英文项目用 `--feature-heading '## Features' --fix-heading '## Bug Fixes'` 追加自己的节名。
 
 通过时输出 `verified across N file(s)`，失败时逐条打印原因并以非零码退出。
 

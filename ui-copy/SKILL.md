@@ -119,7 +119,7 @@ description: 界面文案与信息层级规范。写界面代码时同时生效�
 边界改完跑一次体检，把这一轮会显示给用户的文字摊出来：
 
 ```
-python "E:\Dev\Skills\ui-copy\scripts\audit_ui_copy.py" --lang zh --diff HEAD~1 src/
+python "<skills>/ui-copy/scripts/audit_ui_copy.py" --lang zh --diff HEAD~1 src/
 ```
 
 - `--diff` 只看这次改动新增的行，日常用这个；不带就全量体检。

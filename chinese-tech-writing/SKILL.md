@@ -52,7 +52,7 @@ description: 中文技术文案与排版规范。写、改或审阅任何简体�
 
 ## 语气与行文
 
-- 像给同事讲清楚一件事。可以口语化，不用网络流行语。
+- 像给同事讲清楚一件事。默认用书面语，不用网络流行语；用户明确要求的个人化文字才适度口语。
 - 开门见山，先回答问题或交代事实，再补充原因、过程和边界。不用客套话、空泛背景或「本文将……」一类模板开场。
 - 以第一人称表达真实判断时，用「我觉得」「我更倾向于」「对我来说」这类限定，把事实、推断和个人偏好分开。不用「大家都知道」「显而易见」代替证据。
 - 技术说明按「问题或目标 → 思路 → 操作 → 验证 → 限制」推进。简单问题直接给结论，不为凑结构强行补齐所有环节。
@@ -157,12 +157,12 @@ description: 中文技术文案与排版规范。写、改或审阅任何简体�
 
 ## 扫描脚本
 
-三个脚本都只报告，不改文件。装在本项目的 `scripts/` 下，直接用 Python 3 跑，不依赖第三方包。
+三个脚本都只报告，不改文件。放在本技能的 `scripts/` 目录下，直接用 Python 3 跑，不依赖第三方包。
 
 ```bash
-python scripts/check_style.py <文件或目录>...        # 标点、空格、AI 腔词、破折号、分号、长句
-python scripts/check_clauses.py <文件或目录>...      # 句长（整句 100 字 / 分截 30 字）
-python scripts/check_typography.py <文件或目录>...   # 排版硬规则，可以接 CI
+python <skills>/chinese-tech-writing/scripts/check_style.py <文件或目录>...        # 标点、空格、AI 腔词、破折号、分号、长句
+python <skills>/chinese-tech-writing/scripts/check_clauses.py <文件或目录>...      # 句长（整句 100 字 / 分截 30 字）
+python <skills>/chinese-tech-writing/scripts/check_typography.py <文件或目录>...   # 排版硬规则，可以接 CI
 ```
 
 `check_style.py` 和 `check_typography.py` 的分工：前者是启发式扫描，长句、AI 腔、破折号密度这些都要人看；
@@ -190,7 +190,7 @@ python scripts/check_typography.py <文件或目录>...   # 排版硬规则，�
 扫描结果里的两类提示要留意：
 
 - `分号(该文件禁用)` 只在 README 和 release-notes 目录下出现，其余文件里的分号可能是正常用法。
-- 长句提示是启发式的。口语化的长句可以留，但连着几条就说明该拆了。
+- 长句提示是启发式的。确有必要才留长句，连着几条就说明该拆了。
 
 ## 流程
 
@@ -223,8 +223,7 @@ python scripts/check_typography.py <文件或目录>...   # 排版硬规则，�
 - **行尾不统一。** 同一仓库里有的文件是 LF，有的是 CRLF。写补丁脚本要用
   `io.open(path, newline="")` 读，然后按 `"\r\n" if "\r\n" in text else "\n"` 换算模式里的 `\n`。
   用默认的 universal newline 读会把 CRLF 归一成 LF，导致 `"\r\n" in text` 永远为假。
-- **不要把长中文塞进 `python -c "..."`。** shell 会吃掉反引号，内容会静默丢失。写成脚本文件再执行，
-  并在写完后断言关键片段确实在文件里。
+- **长中文不要走命令行。** Git Bash 的 heredoc 会改写编码，`python -c "..."` 里的反引号会被 shell 吃掉，内容会静默丢失。写成脚本文件再执行，并在写完后断言关键片段确实在文件里。
 
 ## 来源
 

@@ -5,7 +5,7 @@ description: 项目级开发规范：凭据与 SSH 私钥的使用底线、GitHu
 
 # 项目开发规范与交接
 
-在一个项目里干活，先把七件事立好规矩：
+在一个项目里干活，先把八件事立好规矩：
 
 - 凭据不出会话，私钥只让工具直接使用。
 - 项目约定只有一处，写在项目的 `AGENTS.md` 里。
@@ -388,10 +388,9 @@ python <skills>/project-conventions/scripts/check_publish.py <目录>
 ### 命令必须带超时
 
 - 秒级命令直接跑。
-- 分钟级命令显式设超时，不留无限等待。用工具的超时参数，或让命令自己带限制：
+- 分钟级命令显式设超时，不留无限等待。用工具的超时参数，或让命令自己带限制。本机的 `timeout` 是 Windows 的 `timeout.exe`，不接受大于 1 的参数，也不执行命令，不能拿来限时：
 
 ```bash
-timeout 600 ./gradlew test
 curl -sS --max-time 30 -o out.bin "$url"
 ```
 

@@ -33,11 +33,7 @@ UI 不好看就是 Bug，动画不优美、体验不自然也是 Bug。功能可
 
 ## 文案边界
 
-- 一句话只表达一个意思。
-- 不写 PRD 腔、工程师腔、咨询报告腔。
-- 不向普通用户解释内部架构与技术实现。
-- 删文案删到再删就会让第一次用的人卡住为止，不设百分比指标。
-- 后台处理尽量无感，用状态反馈代替解释。
+文字判据归 `ui-copy`，写作与语气归 `chinese-tech-writing`。这里只管视觉与交互，不重复列规则。
 
 ## 产品哲学
 
@@ -59,10 +55,7 @@ UI 不好看就是 Bug，动画不优美、体验不自然也是 Bug。功能可
 
 ## 与相邻规范的分工
 
-- `ui-copy`：管文字该不该存在，以及文案删减的判据。
-- `chinese-tech-writing`：管一句话留下来之后怎么写。
-- `android-modern-standards`：管 Android 组件、系统栏、预测性返回与大屏适配。
-- `readme-standard`：管仓库门面，不是界面。
+文字判据归 `ui-copy`，怎么写归 `chinese-tech-writing`，仓库门面归 `readme-standard`，Android 组件与动效体系归 `android-modern-standards`。本技能只管视觉与交互的取舍。
 
 ## 来源
 

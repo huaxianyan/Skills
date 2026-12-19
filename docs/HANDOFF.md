@@ -279,4 +279,5 @@ MIT（`LICENSE`）。句子、段落、排版规则整理自阮一峰的《中�
 - 接入：`package.json` 的 `pi.skills` 加 `./prototype-design`，README 技能列表与安装示例加一节，总数与清单计数改为十一个。
 - 前置：Node 22 以上，`justskill-design` 已装，`html-canvas` CLI 可用（`npx --yes github:tt-a1i/html-canvas` 或 clone 后 `npm link`）。
 - 验证：`chinese-tech-writing` 的 `check_style.py --only-issues` 与 `check_typography.py` 对 `prototype-design/SKILL.md` 通过；`package.json` JSON 可解析。
+- 2026-12-19 补「与 justskill-design 的优先级」：本技能是入口，`justskill-design` 只当命令工具；多方案评审走 `html-canvas`，单文件编辑用 `serve`；只改一个文件时直接改，不开看板。
 - 未同步本机已装副本（按 2026-10-20 约定，由用户在工具链里添加并刷新）。

@@ -8,7 +8,7 @@
 
 ## 用法
 
-以 Pi 为例。Pi 可以直接装，仓库带了 `pi` 清单，十个技能会一起注册：
+以 Pi 为例。Pi 可以直接装，仓库带了 `pi` 清单，十一个技能会一起注册：
 
 ```bash
 pi install git:github.com/huaxianyan/skills
@@ -23,7 +23,7 @@ pi install git:github.com/huaxianyan/skills
 
 ```bash
 git clone https://github.com/huaxianyan/skills.git
-cp -r skills/chinese-tech-writing skills/deai-prose skills/readme-standard skills/project-conventions skills/release-notes-standard skills/android-modern-standards skills/experience-curation skills/ui-copy skills/ui-visual-interaction skills/troubleshooting ~/.pi/agent/skills/
+cp -r skills/chinese-tech-writing skills/deai-prose skills/prototype-design skills/readme-standard skills/project-conventions skills/release-notes-standard skills/android-modern-standards skills/experience-curation skills/ui-copy skills/ui-visual-interaction skills/troubleshooting ~/.pi/agent/skills/
 ```
 
 只装到某个项目，不影响其他项目：
@@ -89,6 +89,14 @@ Agent 会克隆仓库、挑出这几个技能、放进项目的技能目录。�
 界面视觉与交互规范。`ui-copy` 的姊妹篇，那边管文字，这边管密度、容器、装饰、动效与反馈。
 
 核心立场是 UI 不好看就是 Bug：允许高信息密度但必须有清晰层级，禁止容器套容器，颜色、阴影、渐变、圆角都要有存在的理由。交互要求操作后立即反馈、动画有空间连续性、二级功能按需展开。附一张反例表，以及与其他界面相关技能的分工。
+
+### prototype-design
+
+原型设计与评审的一体流程。先用 `justskill-design` 出可验证的 HTML 设计文件，再用 `html-canvas` 把多个方案摆上画布做对比、批注与采纳，读回反馈迭代，最后按批准的稿实现。
+
+方向不明确时同一屏做二到四版，导出成独立 HTML 放进 `prototypes/` 看板。用户在看板上标记采纳、弃用、保留并钉批注，反馈落在 `.html-canvas/feedback.md`，agent 直接读。设计源、评审副本、看板状态分开存放，设计文件始终是唯一真源。
+
+适合新产品、新功能、改布局或流程；改一句文案、换一个颜色直接改，不走流程。前置是两个工具已装、Node 22 以上。
 
 ### readme-standard
 

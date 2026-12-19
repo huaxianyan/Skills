@@ -2,7 +2,7 @@
 
 `https://github.com/huaxianyan/skills`，公开仓库，默认分支 `main`。
 
-跨项目复用的 Agent Skills 合集。2026-09-25 建，初始两个技能；2026-09-28 加第三个并升级第一个。2026-10-13 加第六个。2026-10-20 加第七个。2026-12-17 加第十个。
+跨项目复用的 Agent Skills 合集。2026-09-25 建，初始两个技能；2026-09-28 加第三个并升级第一个。2026-10-13 加第六个。2026-10-20 加第七个。2026-12-17 加第十个与第十一个。
 
 这份文件是仓库的交接记忆，跟代码一起提交。本机专用的信息（git 身份、命令行为差异）放在不进库的 `AGENTS.md`。
 
@@ -12,7 +12,7 @@
 - 每个技能自包含：`SKILL.md` 加可选的 `references/` 与 `scripts/`，脚本只用标准库。不依赖外部工具（例如不依赖 `autocorrect`），因为用法就是「给个地址，克隆后直接用」。
 - frontmatter 只写 `name` 与 `description`，不写 `agent_created` 这类本地字段，其他支持 Agent Skills 的工具也能直接用。
 
-## 二、十个技能
+## 二、十一个技能
 
 - `chinese-tech-writing`：中文技术文案与排版规范。2026-09-28 与某次全局版本的 `chinese-copywriting` 合并升级。句子与结构来自阮一峰，排版来自《中文文案排版指北》，补上「默认行文风格」与「语气与行文」两节。脚本从两个变三个：`check_style.py`（启发式）、`check_clauses.py`（句长）、`check_typography.py`（确定性硬规则，可接 CI）。
 - `project-conventions`：2026-09-28 新增，2026-09-29 扩充。凭据与 SSH 私钥底线、项目约定文件写法、开发进度文档、任务预期与超时纪律、测试临时产物清理。带 `references/handoff-template.md`。
@@ -24,6 +24,7 @@
 - `ui-visual-interaction`：2026-12-12 新增。界面视觉与交互规范，`ui-copy` 的姊妹篇。管密度与层级、禁止容器套容器、装饰要有理由、操作即时反馈、动画空间连续性、日常克制关键时刻有仪式感。文案边界里明确不设「删 30%」这类百分比指标，改回「删到会卡住为止」。最后一条是产品哲学：AI 负责实现，产品判断与审美由人主导。
 - `troubleshooting`：2026-12-09 新增。排错纪律。判据是「这次改动能不能提前写出假设成立会看到什么输出」，写不出就是猜。两次法则：同一症状修两次没解决就不再用改代码当诊断，改成加日志、最小复现、二分回退；第三次动手前必须查外部资料并贴出处。另定保护已完成功能的要求：工作区干净、一次一个变量、失败回退、先写能复现的失败用例。与 `project-conventions` 的分工是那边管超时与何时停下来问，这边管排错过程。
 - `deai-prose`：2026-12-17 新增。中文个人表达的去 AI 味写作规范。删机械句式、空洞形容词、刻意金句与强行升华，保留事实、观点、情绪与细节；改稿时保留原作者的嘴。取舍原则取自 DeepSeek Harness 的 `dsh-prose-standard`，口吻特征从长期协作记录与 `docs/verbosity-log.md` 提炼。
+- `prototype-design`：2026-12-17 新增。原型设计与评审的一体流程。`justskill-design` 管设计文件与改稿，`html-canvas` 管多方案看板、批注与采纳，反馈回读后出下一版。方向不明确时同一屏出二到四版，设计源、评审副本、看板状态分开存放。
 
 ## 三、定下来的决策
 
@@ -98,6 +99,13 @@
 - **快速开始只写实际用的那一套命令**（2026-10-13 提炼）。脚手架模板把 npm/pnpm/yarn/bun 四套等价命令都列上、环境变量只写占位符不写出处，是本机多个 README 实际存在的两类问题。
 - **README 不写会过时的动态**（2026-10-13 提炼）。版本号、当前主线、最近发布状态链到 Releases 或项目文档，不写在 README 正文。与发布说明规范的禁用节同源。
 - **引用实测写通用说法**（沿用本机约定）。具体仓库名与本机路径不进公开文档，反面实证写「某个只有两条命令的 README」这类通用描述。
+
+### 原型设计
+
+- **2026-12-17 新增 `prototype-design`**。用户找到 `html-canvas`，问现有原型工具能否优化，随后要求把 `justskill-design` 与 `html-canvas` 整合成一个新技能，名字通俗一点。
+- **两者分工**：`justskill-design` 管设计文件（schema、tokens、`validate`、`add`/`set`/`move`）与产品流程；`html-canvas` 管多方案看板、采纳/弃用/保留、钉批注与 `.html-canvas/feedback.md`。前者没有变体对比与结构化反馈，后者不能改设计文件，合并后互补。
+- **目录约定**：`design/design.html` 是唯一设计源，`design/variants/` 放待比较方案，`prototypes/` 放导出的评审副本，`.html-canvas/` 是看板状态。评审副本可带 canvas 元数据，不回写设计源。
+- **名字用 `prototype-design`**：直白，触发词写「做个原型」「先出三版」「摆上看板对比」「设计评审」。
 
 ### 去 AI 味写作
 
@@ -262,4 +270,13 @@ MIT（`LICENSE`）。句子、段落、排版规则整理自阮一峰的《中�
 - 新技能 `deai-prose/SKILL.md`：三件事、先保事实再删装饰、删四类东西、三种 AI 痕迹、留下四样、默认口吻、改稿保留作者的嘴、改法对照、写完自检、分工与来源。
 - 接入：`package.json` 的 `pi.skills` 加 `./deai-prose`，README 技能列表与安装示例加一节，总数与清单计数改为十个。
 - 验证：`chinese-tech-writing` 的 `check_style.py --only-issues` 与 `check_typography.py` 对 `deai-prose/SKILL.md` 通过；`package.json` JSON 可解析。
+- 未同步本机已装副本（按 2026-10-20 约定，由用户在工具链里添加并刷新）。
+
+## 十九、2026-12-17：新增 prototype-design，整合原型设计与评审
+
+- 起因：用户找到 `html-canvas`，问现有原型工具能否优化；随后要求把 `justskill-design` 与 `html-canvas` 合并成一个新技能，并换成通俗名字。
+- 新技能 `prototype-design/SKILL.md`：六步流程（拆解、确认、出设计文件、做变体摆上看板、读反馈出下一版、收尾）、目录约定、命令速查、边界、分工与来源。
+- 接入：`package.json` 的 `pi.skills` 加 `./prototype-design`，README 技能列表与安装示例加一节，总数与清单计数改为十一个。
+- 前置：Node 22 以上，`justskill-design` 已装，`html-canvas` CLI 可用（`npx --yes github:tt-a1i/html-canvas` 或 clone 后 `npm link`）。
+- 验证：`chinese-tech-writing` 的 `check_style.py --only-issues` 与 `check_typography.py` 对 `prototype-design/SKILL.md` 通过；`package.json` JSON 可解析。
 - 未同步本机已装副本（按 2026-10-20 约定，由用户在工具链里添加并刷新）。

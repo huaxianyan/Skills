@@ -261,6 +261,7 @@ MIT（`LICENSE`）。句子、段落、排版规则整理自阮一峰的《中�
 - **新增 `docs/verbosity-log.md`**：用户无法一次说清「哪些描述算多余」，改为长期逐条记录、攒批提炼。文件里写了记录流程、七类分类与已收集样本；触发提炼的条件是条目到 10 条、同类出现 3 次或用户要求总结。
 - 首次提炼（2026-12-09）：Seven Station Control 一轮界面审查报了 10 条冗余文案，归为四类写进 `ui-copy` 的「设置项、开关与状态行」：名称同义重说、自我评价与时间补充、同一事实写两遍、默认行为声明。
 - 第二次提炼（2026-12-09）：FFXIVSubmarineLedger 四个页面报了 16 条，写进 `ui-copy` 的「页面与区块的说明文字」：副标题复述标题、空状态复述按钮、区块说明写成教学段落、设置项写操作步骤、页脚重复常驻声明。
+- 第三次提炼（2026-12-23）：用户看到一句英文提示词「Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.」，里面只有「次要标签」是原文没单列的；在 `ui-copy` 的「默认不加的几类文字」补上一条，判据不变。
 - 验证：`chinese-tech-writing` 三个脚本对改动文件全部通过；门禁单测 5 个全过；拿 ComebackGooglePinyinInput v2.1.11 与 v2.1.4 的线上正文对照通过；FFXIVSubmarineLedger 项目 20 份发布说明按新模型重建，线上逐个校验通过。
 
 ## 十八、2026-12-17：新增 deai-prose 去 AI 味写作技能

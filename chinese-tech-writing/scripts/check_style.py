@@ -44,6 +44,7 @@ AI_WORDS = (
 )
 # 存疑：在有些项目里是正式的业务或技术名称，需要人工判断
 AI_SOFT_WORDS = ("链路", "沉淀", "对齐", "闭环", "维度", "打通")
+TEST_JARGON = ("夹具", "冒烟", "烟测", "黄金样本")
 
 RE_RULES = (
     ("中英未空格", re.compile(r"(?<![\\])%s[A-Za-z0-9]|[A-Za-z0-9]%s" % (CJK_CLS, CJK_CLS))),
@@ -178,6 +179,9 @@ def scan(path, root, allow_curly=False):
         for w in AI_SOFT_WORDS:
             if w in body:
                 rows.append((rel, i, "存疑:" + w, w, s[:100]))
+        for w in TEST_JARGON:
+            if w in body:
+                rows.append((rel, i, "测试黑话:" + w, w, s[:100]))
         if not allow_curly and curly_quote_hit(line):
             rows.append((rel, i, "弯引号", line.strip()[:40], s[:100]))
         if not has_url and tight_inline_code(line):

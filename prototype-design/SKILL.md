@@ -11,7 +11,7 @@ description: 需要探索页面布局、制作原型、比较多个方案或在�
 
 - Node 22 以上。
 - `justskill-design` 技能已装，命令是 `node <justskill-design>/design.mjs <verb>`。
-- `html-canvas` CLI 可用：`npx --yes github:tt-a1i/html-canvas`，或 clone 后 `npm link`；也可以直接用 `node <html-canvas>/bin/html-canvas.mjs`。
+- 多方案对比或画布批注才需要 `html-canvas`。先检查本机命令。若只有技能说明，不能据此推断已安装 CLI。已有源码可用 `node <仓库根目录>/bin/html-canvas.mjs`。允许联网执行时可用下文的 `npx` 命令，无需全局安装。
 - 工作目录放在项目里，产物与项目一起提交。
 
 两个工具的完整命令见各自技能正文。本技能只列原型流程里用得到的部分。
@@ -25,7 +25,7 @@ description: 需要探索页面布局、制作原型、比较多个方案或在�
 
 ## 与 justskill-design 的优先级
 
-两个技能同时可用时，本技能是原型、多方案对比与设计评审的入口。`justskill-design` 只当命令工具用：
+两个技能同时可用时，本技能负责原型制作、多方案对比与画布批注。`justskill-design` 只当命令工具用：
 
 - 设计文件的编辑命令按它执行：`new`、`add`、`set`、`move`、`remove`、`validate`、`export`、`serve`。
 - 单文件实时编辑用它的 `serve`。

@@ -290,3 +290,11 @@ MIT（`LICENSE`）。句子、段落、排版规则整理自阮一峰的《中�
 - 范围：全部项目的 markdown 描述与活跃文档、SevenStation 设计稿里的演示文案、AgentHistory 项目 AGENTS 与仓库 AGENTS 副本同步；代码标识符（`ui-smoke.mjs`、`FloatingCardFixtureActivity` 等）与 `docs/archive/` 历史归档未动。
 - 防复发：`chinese-tech-writing` 的 AI 腔清单加「测试黑话」一行，`check_style.py` 加对应词表；常驻 `C:\Users\7inaBranford\.pi\agent\AGENTS.md` 加一句默认取向。
 - 验证：非归档 markdown 与设计稿全文检索清零；`check_style.py` / `check_typography.py` / `check_clauses.py` 对改动文件通过；`ui-copy` 单测通过。
+
+## 二十一、2026-12-23：Android 真机自动化输入英文先切输入法语言
+
+- 起因：用户发现多个 Android 项目的自动化测试在填写英文内容时，没有识别默认的谷歌拼音停在中文模式。在中文输入下反复输入导致内容错误，还有切到日文输入法的。
+- 规则：`android-modern-standards` 的「验证方式」新增一条。输入英文前确认当前输入法为英文（谷歌拼音点输入法键盘上的 `中/EN`）。不在中文或日文模式下直接输入，输入后核对文本。无法可靠切换时改用预置应用数据，并在验收记录写明路径；验收后恢复原输入法。
+- 常驻：`C:\Users\7inaBranford\.pi\agent\AGENTS.md` 添加一句默认取向。
+- 验证：`check_style.py`、`check_clauses.py`、`check_typography.py` 对改动文件通过；`package.json` 可解析；版本升到 1.8.11。
+- 未同步本机已装副本（按 2026-10-20 约定，由用户在工具链里添加并刷新）。

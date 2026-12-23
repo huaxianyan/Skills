@@ -285,7 +285,7 @@ MIT（`LICENSE`）。句子、段落、排版规则整理自阮一峰的《中�
 
 ## 二十、2026-12-23：清理项目描述里的测试黑话
 
-- 起因：用户提出不要在各项目描述里看到「夹具」「冒烟」这类在中文日常语境几乎不用的词。
+- 起因：用户提出不要在各项目描述里看到中文日常语境几乎不用的测试流程借词。
 - 替换规则：测试数据类、测试环境类与快速检查类的借词按对象改写，示例：测试页、测试应用、测试数据、测试条目、快速验证、初步验证、基准样本。
 - 范围：全部项目的 markdown 描述与活跃文档、SevenStation 设计稿里的演示文案、AgentHistory 项目 AGENTS 与仓库 AGENTS 副本同步；代码标识符（`ui-smoke.mjs`、`FloatingCardFixtureActivity` 等）与 `docs/archive/` 历史归档未动。
 - 防复发：`chinese-tech-writing` 的 AI 腔清单加「测试黑话」一行，`check_style.py` 加对应词表；常驻 `C:\Users\7inaBranford\.pi\agent\AGENTS.md` 加一句默认取向。

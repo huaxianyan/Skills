@@ -329,3 +329,10 @@ MIT（`LICENSE`）。句子、段落、排版规则整理自阮一峰的《中�
 - 用户反馈对话解决问题后不再主动记录进度，也不同步 AgentHistory。核对确认是精简引入的回归：拆分后入口没有写着「任务收尾更新进度」，第一轮又删掉了常驻的「改完推送」。模型做完实现和验证后不会进一步读取进度或归档参考。
 - 常驻指引补回收尾动作。任务完成按项目约定更新进度并对改动提交推送，改到 AGENTS.md 时同步私有归档。只读咨询和评审不建档。
 - `project-conventions` 描述加入「任务收尾更新进度」，入口同时写明任务收尾更新进度、提交推送及 AGENTS.md 私有归档同步。版本升到 1.8.14。
+
+## 二十七、2027-01-01：接入 unslop-dashboard 并确定使用边界
+
+- 用户在 magpie 安装第三方技能 `unslop-dashboard`（MIT，https://github.com/yasirnoori/unslop-dashboard），已分配给 Pi。上游文件保持原样，后续由 magpie 更新。
+- 常驻 `C:\Users\7inaBranford\.pi\agent\AGENTS.md` 增加路由：仪表盘、后台、设置页等数据界面的清理或重设计走 `unslop-dashboard`；项目已有设计体系时只借盘点、分层修正和验收方法，不套 Fintrack 配色、字体与像素尺寸；用户明确要 Fintrack 风格时才采用完整样式。
+- `ui-visual-interaction` 的相邻规范分工同步写入该边界，版本升到 1.8.15。
+- 已核对 magpie 技能库与 Pi 技能目录均包含 `unslop-dashboard`。

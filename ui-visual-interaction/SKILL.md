@@ -61,7 +61,7 @@ description: 实现或评审界面布局、间距、颜色、视觉层级、动�
 
 ## 与相邻规范的分工
 
-文字判据归 `ui-copy`，怎么写归 `chinese-tech-writing`，仓库门面归 `readme-standard`，Android 组件与动效体系归 `android-modern-standards`。本技能只管视觉与交互的取舍。
+文字判据归 `ui-copy`，怎么写归 `chinese-tech-writing`，仓库门面归 `readme-standard`，Android 组件与动效体系归 `android-modern-standards`。数据仪表盘、后台和设置页的清理或重设计用 `unslop-dashboard`：项目已有设计体系时只借其盘点、分层修正与验收方法，不搬 Fintrack 配色、字体和像素尺寸；用户明确要换肤时才采用完整样式。本技能只管视觉与交互的取舍。
 
 ## 来源
 
